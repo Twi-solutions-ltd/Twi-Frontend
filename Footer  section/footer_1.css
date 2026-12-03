@@ -37,7 +37,11 @@ img{
 }
 
 hr{
-    color: grey;
+    
+border-bottom: 1px solid var(--BODY-TEST, #686B6F);
+    width: 1px;
+    margin-right: 150px;
+
 }
 
 .sc{

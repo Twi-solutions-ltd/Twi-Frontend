@@ -142,6 +142,119 @@
 }
 
 
+.mother{
+    min-height: 50px;
+    background-color:#072718 ;
+    padding: 100px;
+    margin: auto;
+
+}
+
+h3{
+    padding: 20px;
+    color: orange;
+}
+
+.fc{
+    min-height: 50px;
+    color: white;
+    padding-left: 5px;
+    display: flex;   
+}
+
+.fgc{
+    width:50%
+}
+
+.sgc{ 
+    width:25%
+}
+
+.tgc{
+    width:25%
+}
+
+img{
+    height: 40px;
+    width:40px;
+    border-radius: 50%;
+    padding: 5px;
+}
+
+hr{
+    border-bottom: 1px solid var(--BODY-TEST, #686B6F);
+    margin: 10px auto  10px 0px;
+    margin-right: 50%;
+
+}
+
+.sc{
+    min-height: 50px;
+    display: flex;
+}
+
+.scfgc{
+    width: 50%;
+    color: white;
+    padding: 5px;
+}
+
+.scsgc{
+    width: 50%;
+    color: white;
+    padding: 5px;
+}
+
+.scsgc-a{
+    width: 15px;
+    height: 15px;
+}
+
+.tc{
+    min-height: 50px;
+    display: flex;
+}
+
+.tcfgc{
+    width: 50%;
+    color: #fff;
+    padding: 5px;
+}
+
+.tcsgc{
+    width: 50%;
+    text-decoration: underline;
+    color: white;
+}
+.tcsgc-ul{
+    list-style-type: none;
+    display: flex;
+    gap: 70px;
+}
+.tcsgc:a{
+  color: white;
+}
+
+.dfp{
+    color: #C5C8C8;
+    display: flex;
+    gap:20px;
+}
+
+.fgc-s{
+    color: #A6AEAB;
+}
+
+.fgc-2s{
+    color: white;
+}
+.tgc{
+  margin-top: 10px;
+}
+
+
+
+
 /* RESPONSIVE DESIGN */
 
 @media (max-width: 768px) {
