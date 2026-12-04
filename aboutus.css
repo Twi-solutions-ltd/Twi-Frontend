@@ -33,9 +33,7 @@ a{
   margin-top: 10px;
 }
 
-/* =====================================
-   MOBILE HAMBURGER NAVIGATION
-===================================== */
+
 
 .menu-toggle {
   display: none;
@@ -193,7 +191,9 @@ text-align: center;
   object-fit: cover;
   object-position: center;
   z-index: -2;
-background: rgba(7, 39, 24, 0.45)
+  background: rgba(7, 39, 24, 0.45);
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
 }
 
 
