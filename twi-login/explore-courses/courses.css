@@ -31,7 +31,11 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Top Pill Navbar */
+#main-nav a{
+  font-size: 12px;
+}
+
+/* Top Pill Navbar
 .site-header {
   padding: 28px 32px 24px;
   display: flex;
@@ -151,7 +155,7 @@ body {
   color: var(--text-dark);
   cursor: pointer;
   padding: 6px;
-}
+} */
 
 /* Hero Section */
 .hero-section {

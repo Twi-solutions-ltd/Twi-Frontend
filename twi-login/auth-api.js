@@ -5,18 +5,19 @@ const API_BASE_URL = "https://twi-project.onrender.com";
  */
 async function apiRequest(endpoint, options = {}) {
     const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+        ...options,
         headers: {
             "Content-Type": "application/json",
             ...options.headers,
         },
-        ...options,
     });
 
     const data = await response.json().catch(() => ({}));
 
     if (!response.ok) {
-        // Handles standard Express/Node error keys (message or error)
-        throw new Error(data.message || data.error || `Request failed (${response.status})`);
+        throw new Error(
+            data.message || data.error || `Request failed (${response.status})`
+        );
     }
 
     return data;
