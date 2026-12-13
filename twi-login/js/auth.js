@@ -1,4 +1,4 @@
-
+const API_BASE_URL = "https://twi-project.onrender.com";
 
 // Show messages inside the active authentication modal
 function showMessage(text, modalId, isError = false) {
@@ -84,17 +84,11 @@ connectForm("signup-form", async (fields) => {
     const email = fields.get("email").trim().toLowerCase();
     const password = fields.get("password");
 
-    const firstName = fields.get("firstName");
-    const lastName = fields.get("lastName");
-
     if (password.length < 8) {
         throw new Error("Password must contain at least 8 characters.");
     }
 
-    // Backend currently requires email and password.
-    // Names are collected by the frontend but aren't saved
-    // unless the backend supports them.
-    await postAuth("/auth/register", {
+    await postAuth("/api/auth/register", {
         email,
         password
     });
@@ -123,7 +117,7 @@ connectForm("login-form", async (fields) => {
     const email = fields.get("email").trim().toLowerCase();
     const password = fields.get("password");
 
-    const result = await postAuth("/auth/login", {
+    const result = await postAuth("/api/auth/login", {
         email,
         password
     });
@@ -168,7 +162,7 @@ connectForm("otp-form", async () => {
         throw new Error("Please enter the complete 6-digit verification code.");
     }
 
-    await postAuth("/auth/verify-email", {
+    await postAuth("/api/auth/verify-email", {
         email,
         otp
     });
@@ -199,7 +193,7 @@ if (resendButton) {
         resendButton.disabled = true;
 
         try {
-            const result = await postAuth("/auth/resend-otp", {
+            const result = await postAuth("/api/auth/resend-otp", {
                 email
             });
 
@@ -246,3 +240,20 @@ function startResendTimer() {
         }
     }, 1000);
 }
+
+
+// GOOGLE LOGIN
+function connectGoogleButtons() {
+    const googleBtnSignin = document.getElementById("googleBtnSignin");
+    const googleBtnSignup = document.getElementById("googleBtnSignup");
+
+    function googleLogin() {
+        window.location.href =
+            "https://twi-project.onrender.com/api/auth/google";
+    }
+
+    googleBtnSignin?.addEventListener("click", googleLogin);
+    googleBtnSignup?.addEventListener("click", googleLogin);
+}
+
+connectGoogleButtons();

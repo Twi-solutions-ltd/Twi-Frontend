@@ -746,7 +746,7 @@ h3 {
   height: 55px;
   object-fit: contain;
   padding: 0;
-  border-radius: 0;
+  border-radius: 30px;
 }
 
 footer p {
