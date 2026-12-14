@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Students | TWI Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="all-student.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="logo">TWi</div>
+    <nav>
+      <a href="../dashboard/dashboard.html">Dashboard</a>
+      <a href="../all student/all-student.html" class="active">All Students</a>
+      <a href="../pending submission/pending-submission.html">Pending Submissions</a>
+      <a href="#" data-soon>My Profile</a>
+      <a href="#" data-soon>Notification</a>
+      <a href="#" data-soon>Leadership Board</a>
+      <a href="#" data-soon>Help &amp; Support</a>
+    </nav>
+    <div class="bottom">
+      <a href="#" class="settings" data-soon>Settings</a>
+      <button class="logout">Logout</button>
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <button class="menu" aria-label="Open menu">☰</button>
+      <form class="search" id="globalSearch">
+        <span>🔍</span>
+        <input id="globalInput" type="search" placeholder="Search anything" aria-label="Search anything" value="">
+      </form>
+      <button class="bell" aria-label="Notifications">🔔<span>4</span></button>
+      <div class="avatar">AD</div>
+    </header>
+
+    <div class="head">
+      <div><h1>All Students</h1><p id="total">1,248</p><p>Manage registered students across TWI learning tracks and cohorts.</p></div>
+      <button class="btn" id="add">+ Add Student</button>
+    </div>
+    <div class="filters">
+      <input id="q" type="search" placeholder="Search name, student ID or track" aria-label="Search table">
+      <select id="track" aria-label="Track"><option value="">Track</option><option>AI Automation</option><option>Content Creation</option><option>Copywriting</option><option>Data Analysis</option><option>Front End</option><option>Ghostwriting</option><option>Product Design</option><option>Virtual Assistance</option></select>
+      <select id="cohort" aria-label="Cohort"><option value="">Cohort</option><option>1</option></select>
+      <select id="status" aria-label="Status"><option value="">Status</option><option>Active</option></select>
+    </div>
+    <div class="table-wrap">
+      <table><thead><tr><th>Student</th><th>Student ID</th><th>Cohort</th><th>Leadership Position</th><th>Track</th><th>Status</th><th>Last Activity</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table>
+      <div class="pager"><span id="count"></span><div id="pages"></div></div>
+    </div>
+  </main>
+
+  <dialog id="info">
+    <h2 id="infoTitle"></h2>
+    <div id="infoBody"></div>
+    <form method="dialog" class="actions"><button class="btn">Close</button></form>
+  </dialog>
+
+  <dialog id="addDialog">
+    <h2>Add Student</h2>
+    <form id="addForm">
+      <label>Full name<input name="name" required pattern=".*\S.*"></label>
+      <label>Student ID<input name="id" required placeholder="TWI2026/0500"></label>
+      <label>Track<select name="track"><option>AI Automation</option><option>Content Creation</option><option>Copywriting</option><option>Data Analysis</option><option>Front End</option><option>Ghostwriting</option><option>Product Design</option><option>Virtual Assistance</option></select></label>
+      <div class="actions"><button type="button" class="btn outline" id="cancel">Cancel</button><button class="btn">Save</button></div>
+    </form>
+  </dialog>
+  <div class="toast" role="status"></div>
+  <script src="all-student.js"></script>
+</body>
+</html>
