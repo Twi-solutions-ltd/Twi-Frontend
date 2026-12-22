@@ -1,5 +1,4 @@
-const API_BASE_URL = "https://twi-project.onrender.com";
-
+const API_BASE_URL = "https://api.twisolution.com";
 /**
  * Helper to parse JSON safely and throw readable API errors
  */
