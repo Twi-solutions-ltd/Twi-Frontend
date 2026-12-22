@@ -32,7 +32,8 @@ async function postAuth(path, body) {
         body: JSON.stringify(body)
     });
 
-    const result = await response.json().catch(() => ({}));
+    const result = await response.json().catch(() => null);
+    if (!result) throw new Error("No valid response from TWI. Please retry.");
 
     if (!response.ok || result.success === false) {
         throw new Error(
@@ -88,7 +89,7 @@ connectForm("signup-form", async (fields) => {
         throw new Error("Password must contain at least 8 characters.");
     }
 
-    await postAuth("/api/auth/register", {
+    const registration = await postAuth("/api/auth/register", {
         email,
         password
     });
@@ -105,11 +106,15 @@ connectForm("signup-form", async (fields) => {
     }
 
     showMessage(
-        "Account created. Please check your email for the verification code.",
+        registration.message || "Check your email for the verification code.",
         "verifyModal"
     );
 
-    startResendTimer();
+    document.querySelector(".otp-input").focus();
+    if (registration.data?.otpSent === false) {
+        resendButton.disabled = false;
+        resendButton.textContent = "Resend";
+    } else startResendTimer();
 });
 
 // SIGN IN
@@ -175,6 +180,10 @@ connectForm("otp-form", async () => {
     });
 
     sessionStorage.removeItem("twiVerificationEmail");
+    document.getElementById("signinEmail").value = email;
+    document.getElementById("signup-form").reset();
+    document.getElementById("otp-form").reset();
+    history.replaceState(null, "", location.pathname);
 
     document.getElementById("verifyModal").classList.add("hidden");
     document.getElementById("signinModal").classList.remove("hidden");

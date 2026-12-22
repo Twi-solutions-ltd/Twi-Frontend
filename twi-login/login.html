@@ -67,7 +67,7 @@
             type="email"
             id="signinEmail"
             name="email"
-            placeholder="twisolutions@gmail.com"
+            placeholder=""
             required
           />
         </div>
@@ -93,6 +93,7 @@
 
       <div class="auth-footer">
         <p>Don't have an account? <a href="#" id="toSignupLink">Sign Up</a></p>
+        <button type="button" class="reset-link" id="resumeVerification">Already registered? Verify your email</button>
       </div>
     </div>
 
@@ -135,7 +136,7 @@
 
       <div class="auth-header">
         <h2>Create your account</h2>
-        <p>Welcome! Please fill in the details to get started.</p>
+        <p>Register with your email and password. You’ll enter your name during profile setup.</p>
       </div>
 
       <!-- Signup Google Button -->
@@ -166,28 +167,6 @@
       </div>
 
       <form id="signup-form">
-        <div class="form-group">
-          <label for="firstName">First Name</label>
-          <input
-            type="text"
-            id="firstName"
-            name="firstName"
-            placeholder="Enter your first name"
-            required
-          />
-        </div>
-
-        <div class="form-group">
-          <label for="lastName">Last Name</label>
-          <input
-            type="text"
-            id="lastName"
-            name="lastName"
-            placeholder="Enter your last name"
-            required
-          />
-        </div>
-
         <div class="form-group">
           <label for="signupEmail">Email Address</label>
           <input
@@ -236,18 +215,18 @@
         <h2>Verify your email</h2>
         <p>
           Enter the verification code sent to your email
-          <span id="userVerifyEmail">twisolutions@gmail.com</span>
+          <span id="userVerifyEmail"></span>
         </p>
       </div>
 
       <form id="otp-form">
         <div class="otp-container">
-          <input type="text" maxlength="1" class="otp-input" autofocus />
-          <input type="text" maxlength="1" class="otp-input" />
-          <input type="text" maxlength="1" class="otp-input" />
-          <input type="text" maxlength="1" class="otp-input" />
-          <input type="text" maxlength="1" class="otp-input" />
-          <input type="text" maxlength="1" class="otp-input" />
+          <input type="text" maxlength="1" class="otp-input" inputmode="numeric" />
+          <input type="text" maxlength="1" class="otp-input" inputmode="numeric" />
+          <input type="text" maxlength="1" class="otp-input" inputmode="numeric" />
+          <input type="text" maxlength="1" class="otp-input" inputmode="numeric" />
+          <input type="text" maxlength="1" class="otp-input" inputmode="numeric" />
+          <input type="text" maxlength="1" class="otp-input" inputmode="numeric" />
         </div>
 
         <div class="resend-wrapper">
