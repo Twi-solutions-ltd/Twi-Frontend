@@ -271,6 +271,37 @@ hr{
 
 /* RESPONSIVE DESIGN */
 
+/* Compact desktop contact layout */
+@media (min-width: 769px) {
+  .contact-section {
+    padding: 16px max(4%, calc((100% - 1240px) / 2));
+    align-items: center;
+  }
+
+  .contact-form-container {
+    max-width: 550px;
+    padding: 28px min(3vw, 40px);
+  }
+
+  .contact-form-container h2 { font-size: clamp(28px, 3vw, 32px); }
+  .contact-description { font-size: 15px; margin-bottom: 20px; }
+  .contact-form { max-width: 470px; }
+  .contact-form .form-group { margin-bottom: 16px; }
+  .contact-form input, .contact-form textarea { font-size: 15px; }
+  .contact-form input { height: 44px; }
+  .contact-form textarea { height: 110px; }
+  .contact-form .send-btn { width: 135px; padding: 12px; }
+
+  .contact-image {
+    align-self: center;
+    max-width: 600px;
+    aspect-ratio: 30 / 31;
+    justify-self: center;
+  }
+
+  .contact-image img { object-fit: contain; object-position: center; }
+}
+
 @media (max-width: 768px) {
 
   .contact-section {
