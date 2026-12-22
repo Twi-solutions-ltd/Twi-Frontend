@@ -11,6 +11,13 @@
 
     <!-- Official Google Identity SDK -->
     <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+      #recovery [hidden] {display:none!important}
+      .reset-link {background:transparent;color:#126643;border:0;font:inherit;font-weight:600;cursor:pointer;padding:8px 0}
+      .reset-link:hover {text-decoration:underline}
+      .reset-link:disabled {opacity:.6;cursor:wait}
+      #recoveryStatus {margin:12px 0;font-size:14px;line-height:1.5}
+    </style>
   </head>
 
   <body>
@@ -79,6 +86,7 @@
           >
         </div>
 
+        <button type="button" id="forgotBtn" class="reset-link" style="display:block;margin:0 0 16px auto">Forgot password?</button>
         <button type="submit" class="btn-continue">Continue</button>
       </form>
 
@@ -87,6 +95,37 @@
       </div>
     </div>
 
+    <section class="auth-card hidden" id="recovery" aria-labelledby="resetTitle">
+      <div class="auth-header">
+        <h2 id="resetTitle">Reset your password</h2>
+        <p>Use the email you registered with. If you joined with Google, choose Continue with Google on the sign-in page.</p>
+      </div>
+      <form id="requestCode">
+        <div class="form-group">
+          <label for="resetEmail">Email address</label>
+          <input type="email" id="resetEmail" autocomplete="email" required>
+        </div>
+        <button class="btn-continue" type="submit">Send reset code</button>
+      </form>
+      <form id="changePassword" hidden>
+        <div class="form-group">
+          <label for="resetCode">6-digit email code</label>
+          <input id="resetCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required>
+        </div>
+        <div class="form-group">
+          <label for="newPass">New password (8 or more characters)</label>
+          <input type="password" id="newPass" autocomplete="new-password" minlength="8" required>
+        </div>
+        <div class="form-group">
+          <label for="repeatPass">Confirm new password</label>
+          <input type="password" id="repeatPass" autocomplete="new-password" minlength="8" required>
+        </div>
+        <button class="btn-continue" type="submit">Reset password</button>
+        <button class="reset-link" id="retryCode" type="button">Resend code</button>
+      </form>
+      <p role="status" id="recoveryStatus"></p>
+      <button type="button" class="reset-link" id="backToLogin">Back to sign in</button>
+    </section>
     <!-- CREATE ACCOUNT MODAL -->
     <div class="auth-card hidden" id="signupModal">
       <button class="close-btn" id="closeSignupBtn" aria-label="Close">
@@ -226,5 +265,6 @@
     <!-- JavaScript Files -->
    <script src="script.js" defer></script>
 <script src="js/auth.js" defer></script>
+  <script src="js/recovery.js" defer></script>
   </body>
 </html>
