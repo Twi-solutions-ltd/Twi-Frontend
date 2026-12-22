@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script src="../twi-config.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TWI Solutions - Student Information</title>
     <link rel="stylesheet" href="student-info.css">
+    <script src="../student-api.js"></script>
 </head>
 <body>
 
@@ -28,6 +30,10 @@
             <!-- Form Fields -->
             <form id="studentInfoForm" class="info-form">
                 
+                <div class="input-group"><label for="phone">Phone number (optional)</label>
+                    <input id="phone" type="tel" maxlength="30" autocomplete="tel"></div>
+                <div class="input-group"><label for="employment">Employment status (optional)</label>
+                    <input id="employment" type="text" maxlength="50" placeholder="e.g. Student"></div>
                 <!-- Preferred Name -->
                 <div class="input-group">
                     <label for="preferredName">Preferred Name</label>

@@ -20,7 +20,7 @@
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 20000);
     try {
-      const response = await fetch("https://twi-project.onrender.com/api/admin/me", {
+      const response = await fetch(window.TWI_API_ORIGIN + "/api/admin/me", {
         headers: { Authorization: "Bearer " + token },
         cache: "no-store", signal: controller.signal
       });

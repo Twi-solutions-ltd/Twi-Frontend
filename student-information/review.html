@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script src="../twi-config.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TWI Solutions -(Mockdata) Review and Complete Registration</title>
+    <title>TWI Solutions -Review and Complete Registration</title>
     <link rel="stylesheet" href="review.css">
+    <script src="../student-api.js"></script>
 </head>
 <body>
 
@@ -57,29 +59,25 @@
                             <h2>Selected Track</h2>
                             <p class="card-sub">This is the course you have chosen to study</p>
                         </div>
-                        <button type="button" class="btn-edit" onclick="location.href='profile-setup.html'">
+                        <button type="button" class="btn-edit" onclick="location.href='../profile-setup/profile-setup.html'">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 14h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
                             Edit
                         </button>
                     </div>
 
                     <div class="track-content">
-                        <div class="track-image">
-                            <img src="images/data-analysis.jpg" alt="Data Analysis">
-                        </div>
                         <div class="track-details">
-                            <h3>Data Analysis</h3>
-                            <p>Build practical data skill and learn how to turn data into insights. This course will help you gain hands on experience with real world tools and projects.</p>
-                            <span class="track-pill">Live classes . Certificate included</span>
+                            <h3>Loading…</h3>
+                            <p></p>
                         </div>
                     </div>
                 </section>
 
-                <!-- Person Information Card (Frame 204) -->
+                <!-- Personal information Card (Frame 204) -->
                 <section class="review-card">
                     <div class="card-header-row">
                         <div>
-                            <h2>Person Information</h2>
+                            <h2>Personal information</h2>
                             <p class="card-sub">Your personal details and additional information.</p>
                         </div>
                         <button type="button" class="btn-edit" onclick="location.href='student-info.html'">
@@ -90,28 +88,28 @@
 
                     <div class="info-grid">
                         <div class="info-item">
-                            <span class="info-label">Full Name</span>
-                            <span class="info-val">Sandra Lawrence</span>
+                            <span class="info-label">Preferred name</span>
+                            <span class="info-val">—</span>
                         </div>
                         <div class="info-item">
                             <span class="info-label">Phone Number</span>
-                            <span class="info-val">09123905256</span>
+                            <span class="info-val">—</span>
                         </div>
                         <div class="info-item">
                             <span class="info-label">Date of Birth</span>
-                            <span class="info-val">17th/Nov/2001</span>
+                            <span class="info-val">—</span>
                         </div>
                         <div class="info-item">
                             <span class="info-label">Employment Status</span>
-                            <span class="info-val">Students</span>
+                            <span class="info-val">—</span>
                         </div>
                         <div class="info-item">
                             <span class="info-label">Gender</span>
-                            <span class="info-val">Female</span>
+                            <span class="info-val">—</span>
                         </div>
                         <div class="info-item">
-                            <span class="info-label">Job placement support</span>
-                            <span class="info-val">Yes</span>
+                            <span class="info-label">State of residence</span><span class="info-val">—</span></div><div class="info-item"><span class="info-label">Job placement support</span>
+                            <span class="info-val">—</span>
                         </div>
                     </div>
                 </section>
@@ -121,13 +119,13 @@
                     <label class="custom-checkbox">
                         <input type="checkbox" id="termsCheck" required>
                         <span class="checkbox-text">
-                            I agree to the TWI <a href="#" target="_blank">Privacy Policy</a> <a href="#" target="_blank">Terms of Service</a> I understand that by submitting this registration, i am confirming that all the provided information is true and correct
+                            I agree to the TWI <a href="../legal/privacy-policy.html" rel="noopener" target="_blank">Privacy Policy</a> <a href="../legal/terms.html" rel="noopener" target="_blank">Terms of Service</a> I understand that by submitting this registration, I am confirming that all the provided information is true and correct
                         </span>
                     </label>
                 </div>
 
                 <!-- Complete Registration Button (Component 71) -->
-                <button type="button" class="btn-continue" id="completeBtn">Continue</button>
+                <button type="button" class="btn-continue" disabled id="completeBtn">Continue</button>
 
             </div>
 

@@ -198,12 +198,43 @@ window.addEventListener('click', () => {
     if (yearPopover) yearPopover.classList.add('hidden');
 });
 
-// Form Submission
-const studentInfoForm = document.getElementById('studentInfoForm');
-if (studentInfoForm) {
-    studentInfoForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        // Optional loader before transitioning to review.html
-        window.location.href = 'review.html';
-    });
-}
+(async () => {
+  const {api, course, error} = studentApi;
+  const form = document.querySelector("#studentInfoForm");
+  const submit = form.querySelector('[type="submit"]');
+  const field = id => document.getElementById(id);
+  const selected = id => field(id).querySelector(".select-selected");
+  form.onsubmit = e => e.preventDefault();
+  form.inert = true;
+  await course();
+  const profile = await api("profile");
+  if (profile) {
+    field("preferredName").value = profile.preferred_name;
+    field("phone").value = profile.phone || "";
+    field("employment").value = profile.employment_status || "";
+    field("jobPlacement").checked = profile.job_placement_support;
+    dobInput.value = profile.date_of_birth.split("-").reverse().join(" / ");
+    selected("genderDropdown").textContent = profile.gender;
+    selected("stateDropdown").textContent = profile.state_of_residence;
+  }
+  form.inert = false;
+  form.onsubmit = async e => {
+    e.preventDefault();
+    if (submit.disabled) return;
+    submit.disabled = true;
+    try {
+      const gender = selected("genderDropdown").textContent.trim();
+      const stateOfResidence = selected("stateDropdown").textContent.trim();
+      if (!dobInput.value || gender === "Gender" || stateOfResidence === "State of Residence")
+        throw Error("Choose your birth date, gender and state.");
+      await api("profile", "PUT", {
+        preferredName: field("preferredName").value.trim(),
+        dateOfBirth: dobInput.value.split("/").map(v => v.trim()).reverse().join("-"),
+        gender, stateOfResidence, phone: field("phone").value,
+        employmentStatus: field("employment").value,
+        jobPlacementSupport: field("jobPlacement").checked
+      });
+      location.assign("review.html");
+    } catch (e) { error(e); submit.disabled = false; }
+  };
+})().catch(studentApi.error);

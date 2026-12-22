@@ -1,4 +1,4 @@
-const API_BASE_URL = "https://twi-project.onrender.com";
+const API_BASE_URL = window.TWI_API_ORIGIN;
 
 // Show messages inside the active authentication modal
 function showMessage(text, modalId, isError = false) {
@@ -256,7 +256,7 @@ function connectGoogleButtons() {
 
     function googleLogin() {
         window.location.href =
-            "https://twi-project.onrender.com/api/auth/google";
+            window.TWI_API_ORIGIN + "/api/auth/google";
     }
 
     googleBtnSignin?.addEventListener("click", googleLogin);
