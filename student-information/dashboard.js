@@ -18,6 +18,7 @@
   }
   show("course", {Course:e.course_name, Cohort:e.cohort, Status:e.status, Duration:e.duration_months + " months"});
   show("profile", {Phone:p?.phone, Residence:p?.state_of_residence, Employment:p?.employment_status});
+  get("course").after(studentApi.communityLink(e));
   get("loading").remove();
   get("details").hidden = false;
 })().catch(e => { document.getElementById("loading").hidden = true; studentApi.error(e); });

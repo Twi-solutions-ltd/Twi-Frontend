@@ -34,6 +34,21 @@ window.studentApi = (() => {
     if (!row) { location.replace(choose); throw Error("Choose an available course."); }
     return row;
   }
+  function communityLink(row) {
+    const fallback = "https://chat.whatsapp.com/BejCC3B2L5u98AtR60w5yk";
+    let href = fallback;
+    try {
+      const url = new URL(row.joinUrl || fallback);
+      if (url.origin === "https://chat.whatsapp.com" && !url.username && !url.password &&
+          /^\/[a-zA-Z0-9_-]+\/?$/.test(url.pathname)) href = url.href;
+    } catch { /* Keep the public invitation. */ }
+    const join = document.createElement("a");
+    join.href = href;
+    join.rel = "noreferrer";
+    join.textContent = "Join the TWI WhatsApp community";
+    join.style.cssText = "display:block;text-align:center;margin:18px 0;padding:14px;background:#106041;color:white;text-decoration:none;border-radius:12px;font-weight:600";
+    return join;
+  }
   function summary(row, fresh = false) {
     sessionStorage.removeItem(key);
     const destination = "../student-information/dashboard.html";
@@ -41,7 +56,7 @@ window.studentApi = (() => {
     const card = document.createElement("main");
     card.style.cssText = "max-width:540px;margin:10vh auto;padding:36px;background:white;border-radius:20px;color:#103b2b;line-height:1.7";
     const title = document.createElement("h1");
-    title.textContent = "Enrollment complete";
+    title.textContent = "Welcome to TWI Cohort 1";
     const course = document.createElement("p");
     course.textContent = row.course_name;
     const id = document.createElement("h2");
@@ -50,9 +65,41 @@ window.studentApi = (() => {
     link.href = destination;
     link.textContent = "Continue to dashboard →";
     link.style.cssText = "display:block;text-align:center;margin-top:24px;background:#10583c;color:white;padding:14px;border-radius:10px";
-    card.append(title, course, id, link);
+    const note = document.createElement("p");
+    note.textContent = "Enrollment complete. Save your student ID for attendance, assignments and certificates.";
+    card.append(title, course, id, note);
+    title.tabIndex = -1;
+    if (row.student_id) {
+      const join = communityLink(row);
+      const status = document.createElement("p");
+      const stop = document.createElement("button");
+      stop.type = "button";
+      stop.textContent = "Stay on this page";
+      stop.style.cssText = "background:white;color:#103b2b;border:1px solid #75998b;border-radius:10px;padding:10px 14px;cursor:pointer";
+      let remaining = 15;
+      const update = () => { status.textContent = "Opening WhatsApp in " + remaining + " seconds…"; };
+      update();
+      const cancel = () => {
+        clearInterval(timer);
+        stop.hidden = true;
+        status.textContent = "You can also join WhatsApp from your student dashboard.";
+      };
+      const timer = setInterval(() => {
+        if (document.hidden) return;
+        if (--remaining > 0) return update();
+        cancel();
+        location.assign(join.href);
+      }, 1000);
+      for (const button of [stop, join, link]) button.addEventListener("click", cancel);
+      window.addEventListener("pagehide", cancel, {once:true});
+      card.append(join, status, stop);
+      link.style.cssText = "display:block;text-align:center;margin:18px auto;color:#10583c;text-decoration:underline";
+    } else {
+      note.textContent = "Your enrollment is complete. Check your dashboard for your student ID.";
+    }
+    card.append(link);
     document.body.replaceChildren(card);
-    link.focus();
+    title.focus();
   }
   function error(e) {
     let msg = document.getElementById("studentError");
@@ -71,5 +118,5 @@ window.studentApi = (() => {
     msg.scrollIntoView();
   }
   window.addEventListener("pageshow", e => { if (e.persisted) location.reload(); });
-  return { signOut, api, key, course, summary, error, free };
+  return { communityLink, signOut, api, key, course, summary, error, free };
 })();
