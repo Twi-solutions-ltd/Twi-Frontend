@@ -9,13 +9,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard | TWI Admin</title>
   <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="dashboard.css?v=matric1">
+  <link rel="stylesheet" href="dashboard.css?v=roles2">
 </head>
 <body>
 <aside class="sidebar">
   <div class="logo">TWI</div>
   <nav><a class="active" href="dashboard.html">Dashboard</a>
   <a href="../all student/all-student.html">All students</a>
+  <a href="dashboard.html?view=admins">All admins</a>
+  <a href="dashboard.html?view=suspended">Suspended students</a>
   <a href="dashboard.html?view=pending">Incomplete registrations</a>
   <a href="dashboard.html?view=messages">Contact requests</a></nav>
   <div class="bottom"><button class="logout">Sign out</button></div>
@@ -24,6 +26,8 @@
 <header class="topbar"><button class="menu" aria-label="Menu">☰</button><h1>Admin dashboard</h1><button id="refresh">Refresh</button></header>
 <div id="metrics">
 <button data-view="students">Students<strong>—</strong></button>
+<button data-view="admins">All admins<strong>—</strong></button>
+<button data-view="suspended">Suspended students<strong>—</strong></button>
 <button data-view="enrolled">Enrolled<strong>—</strong></button>
 <button data-view="pending">Incomplete<strong>—</strong></button>
 <button data-view="messages">Contact requests<strong>—</strong></button>
@@ -54,7 +58,7 @@
     <label id="numberLabel">Available matric number
       <select id="vacancy" required></select>
     </label>
-    <label id="confirmationLabel">Type the student's email to confirm deletion
+    <label id="confirmationLabel">Type the account email to confirm
       <input id="confirmation" type="email" autocomplete="off" required>
     </label>
     <label>Your TWI admin password
@@ -66,4 +70,4 @@
   </form>
 </dialog>
 </main>
-<script src="dashboard.js?v=matric1"></script></body></html>
+<script src="dashboard.js?v=roles2"></script></body></html>
