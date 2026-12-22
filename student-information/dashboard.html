@@ -1,25 +1,198 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/png" href="/images/twi-logo.png">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My dashboard | TWI Solutions</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f3f6f2;color:#12372b;font:16px/1.55 system-ui,sans-serif}
-header,main{max-width:960px;margin:auto;padding:24px}header{display:flex;align-items:center;justify-content:space-between}
-a,button{color:#154b39;font:inherit}button{background:transparent;border:1px solid #aac5b9;border-radius:24px;padding:7px 17px;cursor:pointer}
-section{background:#103d30;color:white;padding:clamp(24px,5vw,48px);border-radius:22px}h1{margin:.2em 0;font-size:clamp(26px,4vw,40px);overflow-wrap:anywhere}
-small,dt{font-size:13px;letter-spacing:.05em;font-weight:600}small{color:#bfe5bf}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}dl div{background:white;border-radius:16px;padding:20px}dd{margin:8px 0 0;font-size:19px;overflow-wrap:anywhere}dt{color:#496d60}
-</style>
-<script src="../twi-config.js"></script><script src="../student-api.js"></script>
-<script defer src="dashboard.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Dashboard | TWI Solutions</title>
+
+  <link rel="icon" href="/images/twi-logo.png">
+
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../admin/dashboard/dashboard.css">
+
+  <style>
+    body {
+      background: #f3f6f4;
+      color: #103b2b;
+    }
+
+    .welcome-banner {
+      background: #103d30;
+      color: white;
+      padding: 32px;
+      border-radius: 16px;
+      margin-bottom: 30px;
+    }
+
+    .welcome-banner h1 {
+      margin: 12px 0;
+      overflow-wrap: anywhere;
+    }
+
+    .welcome-banner small {
+      color: #bfe5bf;
+    }
+
+    .student-grid {
+      display: grid;
+      grid-template-columns:
+        repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
+      margin: 18px 0 30px;
+    }
+
+    .student-grid div {
+      background: white;
+      padding: 22px;
+      border: 1px solid #e2e9e4;
+      border-radius: 12px;
+    }
+
+    dt {
+      font-size: 15px;
+      color: #63766d;
+    }
+
+    dd {
+      margin-top: 10px;
+      font-size: 20px;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+      text-transform: capitalize;
+    }
+
+    .account-panel {
+      background: white;
+      border-radius: 12px;
+      padding: 22px;
+      margin-top: 18px;
+    }
+
+    .account-panel a {
+      color: #106041;
+      text-decoration: underline;
+    }
+
+    h2 {
+      margin: 24px 0 12px;
+    }
+
+    section {
+      scroll-margin-top: 20px;
+    }
+
+    @media(max-width: 650px) {
+      .welcome-banner {
+        padding: 22px;
+      }
+
+      .student-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <script src="../twi-config.js"></script>
+  <script src="../student-api.js"></script>
+  <script defer src="dashboard.js"></script>
 </head>
+
 <body>
-<header><strong>TWI Solutions</strong><button id="logout">Sign out</button></header>
-<main><p id="loading" role="status">Loading your enrollment…</p>
-<div id="details" hidden><section><small>STUDENT DASHBOARD</small><h1 id="welcome"></h1><span id="identifier"></span></section>
-<h2>My course</h2><dl id="course"></dl><h2>My profile</h2><dl id="profile"></dl>
-<p><a href="../twi-login/login.html?addPassword=1">Google-only account? Set a TWI password</a></p>
-<a href="/">Return to homepage</a></div></main>
-</body></html>
+
+  <aside class="sidebar" id="studentSidebar">
+    <div class="logo">TWI</div>
+
+    <nav>
+      <a class="active" href="#overview">Dashboard</a>
+      <a href="#my-course">My Course</a>
+      <a href="#my-profile">My Profile</a>
+      <a href="#my-course">Community</a>
+      <a href="#account">Account Settings</a>
+      <a href="/">Return to Homepage</a>
+    </nav>
+
+    <div class="bottom">
+      <button class="logout" id="logout">
+        Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <main class="setup-container">
+
+    <header class="topbar">
+      <button class="menu"
+              id="menuToggle"
+              aria-label="Toggle navigation"
+              aria-expanded="false"
+              aria-controls="studentSidebar">
+        ☰
+      </button>
+
+      <h1>Student Dashboard</h1>
+    </header>
+
+    <p id="loading" role="status">
+      Loading your dashboard...
+    </p>
+
+    <div id="details" hidden>
+
+      <section class="welcome-banner" id="overview">
+        <small>TWI COHORT 1</small>
+        <h1 id="welcome"></h1>
+        <p id="identifier"></p>
+      </section>
+
+      <section id="my-course">
+        <h2>My Course</h2>
+        <dl class="student-grid" id="course"></dl>
+      </section>
+
+      <section id="my-profile">
+        <h2>My Profile</h2>
+        <dl class="student-grid" id="profile"></dl>
+      </section>
+
+      <section id="account">
+        <h2>Account Settings</h2>
+
+        <div class="account-panel">
+          <p>
+            <a href="../twi-login/login.html?addPassword=1">
+              Google-only account? Set a TWI password
+            </a>
+          </p>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const sidebar = document.getElementById("studentSidebar");
+
+    menuToggle.addEventListener("click", () => {
+      const opened = sidebar.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(opened));
+    });
+
+    document.querySelectorAll(".sidebar nav a").forEach(link => {
+      link.addEventListener("click", () => {
+        document.querySelectorAll(".sidebar nav a").forEach(a => {
+          a.classList.remove("active");
+        });
+
+        link.classList.add("active");
+        sidebar.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  </script>
+
+</body>
+</html>

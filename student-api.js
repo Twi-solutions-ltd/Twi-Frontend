@@ -49,58 +49,55 @@ window.studentApi = (() => {
     join.style.cssText = "display:block;text-align:center;margin:18px 0;padding:14px;background:#106041;color:white;text-decoration:none;border-radius:12px;font-weight:600";
     return join;
   }
-  function summary(row, fresh = false) {
-    sessionStorage.removeItem(key);
-    const destination = "../student-information/dashboard.html";
-    if (!fresh) return location.replace(destination);
-    const card = document.createElement("main");
-    card.style.cssText = "max-width:540px;margin:10vh auto;padding:36px;background:white;border-radius:20px;color:#103b2b;line-height:1.7";
-    const title = document.createElement("h1");
-    title.textContent = "Welcome to TWI Cohort 1";
-    const course = document.createElement("p");
-    course.textContent = row.course_name;
-    const id = document.createElement("h2");
-    id.textContent = "Student ID • " + (row.student_id || "Pending");
-    const link = document.createElement("a");
-    link.href = destination;
-    link.textContent = "Continue to dashboard →";
-    link.style.cssText = "display:block;text-align:center;margin-top:24px;background:#10583c;color:white;padding:14px;border-radius:10px";
-    const note = document.createElement("p");
-    note.textContent = "Enrollment complete. Save your student ID for attendance, assignments and certificates.";
-    card.append(title, course, id, note);
-    title.tabIndex = -1;
-    if (row.student_id) {
-      const join = communityLink(row);
-      const status = document.createElement("p");
-      const stop = document.createElement("button");
-      stop.type = "button";
-      stop.textContent = "Stay on this page";
-      stop.style.cssText = "background:white;color:#103b2b;border:1px solid #75998b;border-radius:10px;padding:10px 14px;cursor:pointer";
-      let remaining = 15;
-      const update = () => { status.textContent = "Opening WhatsApp in " + remaining + " seconds…"; };
-      update();
-      const cancel = () => {
-        clearInterval(timer);
-        stop.hidden = true;
-        status.textContent = "You can also join WhatsApp from your student dashboard.";
-      };
-      const timer = setInterval(() => {
-        if (document.hidden) return;
-        if (--remaining > 0) return update();
-        cancel();
-        location.assign(join.href);
-      }, 1000);
-      for (const button of [stop, join, link]) button.addEventListener("click", cancel);
-      window.addEventListener("pagehide", cancel, {once:true});
-      card.append(join, status, stop);
-      link.style.cssText = "display:block;text-align:center;margin:18px auto;color:#10583c;text-decoration:underline";
-    } else {
-      note.textContent = "Your enrollment is complete. Check your dashboard for your student ID.";
+
+    function summary(row, fresh = false) {
+      sessionStorage.removeItem(key);
+    
+      const destination = "../student-information/dashboard.html";
+    
+      if (!fresh) return location.replace(destination);
+    
+      const card = document.createElement("main");
+      card.style.cssText =
+        "max-width:540px;margin:8vh auto;padding:32px;background:white;border-radius:20px;color:#103b2b;line-height:1.7;text-align:center";
+    
+      const title = document.createElement("h1");
+      title.textContent = "🎉 Congratulations!";
+    
+      const welcome = document.createElement("h2");
+      welcome.textContent = "Welcome to TWI Cohort 1";
+    
+      const course = document.createElement("p");
+      course.textContent =
+        "You have successfully enrolled in " + row.course_name + ".";
+    
+      const id = document.createElement("h2");
+      id.textContent = "Student ID: " + (row.student_id || "Pending");
+    
+      const note = document.createElement("p");
+      note.textContent =
+        "Kindly save your Student ID, as it will be required for attendance, assignments, assessments, certificate processing and future communication.";
+    
+      const closing = document.createElement("p");
+      closing.textContent =
+        "We look forward to an exciting learning journey with you. Welcome to The Wealthy Initiative! 💚";
+    
+      const link = document.createElement("a");
+      link.href = destination;
+      link.textContent = "Continue to Dashboard";
+      link.style.cssText =
+        "display:block;margin-top:20px;background:#10583c;color:white;padding:14px;border-radius:10px;text-decoration:none";
+    
+      card.append(title, welcome, course, id, note, closing);
+    
+      if (row.student_id) card.append(communityLink(row));
+    
+      card.append(link);
+      document.body.replaceChildren(card);
+    
+      title.tabIndex = -1;
+      title.focus();
     }
-    card.append(link);
-    document.body.replaceChildren(card);
-    title.focus();
-  }
   function error(e) {
     let msg = document.getElementById("studentError");
     if (!msg) {
