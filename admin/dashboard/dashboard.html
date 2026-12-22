@@ -11,69 +11,26 @@
   <link rel="stylesheet" href="dashboard.css">
 </head>
 <body>
-  <aside class="sidebar">
-    <div class="logo">TWi</div>
-    <nav>
-      <a href="../dashboard/dashboard.html" class="active">Dashboard</a>
-      <a href="../all student/all-student.html">All Students</a>
-      <a href="../pending submission/pending-submission.html">Pending Submissions</a>
-      <a href="#" data-soon>My Profile</a>
-      <a href="#" data-soon>Notification</a>
-      <a href="#" data-soon>Leadership Board</a>
-      <a href="#" data-soon>Help &amp; Support</a>
-    </nav>
-    <div class="bottom">
-      <a href="#" class="settings" data-soon>Settings</a>
-      <button class="logout">Logout</button>
-    </div>
-  </aside>
-
-  <main>
-    <header class="topbar">
-      <button class="menu" aria-label="Open menu">☰</button>
-      <form class="search" id="globalSearch">
-        <span>🔍</span>
-        <input id="globalInput" type="search" placeholder="Search anything" aria-label="Search anything" value="">
-      </form>
-      <button class="bell" aria-label="Notifications">🔔<span>4</span></button>
-      <div class="avatar">AD</div>
-    </header>
-
-    <div class="head">
-      <div><h1>Dashboard</h1><p>Here is what is happening across TWI today.</p></div>
-      <select id="overview" aria-label="Choose track">
-        <option>Overview All tracks</option><option>Product Design</option><option>Data Analysis</option><option>Copywriting</option>
-      </select>
-    </div>
-    <section class="stats">
-      <div class="stat"><span class="icon">👥</span><div><span>Total Students</span><strong id="total">1248</strong><small>Across cohort 1</small></div></div>
-      <div class="stat"><span class="icon">🎓</span><div><span>Active Cohort</span><strong id="cohorts">1</strong><small>Currently running</small></div></div>
-      <div class="stat"><span class="icon">📄</span><div><span>Pending Submissions</span><strong id="pending">64</strong><small>Across all tracks</small></div></div>
-      <div class="stat"><span class="icon">📅</span><div><span>Classes this week</span><strong id="classes">18</strong><small>Across all tracks</small></div></div>
-    </section>
-    <section>
-      <div class="section-head"><h2>Recent Activity</h2><button class="link" data-toggle="extra-activity">View All</button></div>
-      <div class="item "><span class="icon">👤</span><div>New student registered for product design<small>35 mins ago</small></div></div>
-      <div class="item "><span class="icon">👤</span><div>80 students submitted week 4 assignments<small>15 mins ago</small></div></div>
-      <div class="item "><span class="icon">🎥</span><div>New class recording uploaded<small>1 hour ago</small></div></div>
-      <div class="item "><span class="icon">👤</span><div>Cohort 1 schedule has been updated<small>3 hours ago</small></div></div>
-      <div class="item hidden extra-activity"><span class="icon">👤</span><div>Week 3 grades were published<small>1 day ago</small></div></div>
-    </section>
-    <section>
-      <div class="section-head"><h2>Upcoming Classes</h2><button class="link" data-toggle="extra-class">View All</button></div>
-      <div class="item"><div class="date">Mon<br>2 Nov</div><div><strong>Introduction to Product Design</strong><small>🕒 10:00 AM - 12:00 PM &nbsp; 🎥 Live Class</small></div><button class="btn view-class" data-time="10:00 AM - 12:00 PM">View</button></div>
-      <div class="item"><div class="date">Mon<br>2 Nov</div><div><strong>Introduction to Product Design</strong><small>🕒 2:00 PM - 4:00 PM &nbsp; 🎥 Live Class</small></div><button class="btn view-class" data-time="2:00 PM - 4:00 PM" disabled>View</button></div>
-      <div class="item hidden extra-class"><div class="date">Mon<br>2 Nov</div><div><strong>Introduction to Product Design</strong><small>🕒 5:00 PM - 6:00 PM &nbsp; 🎥 Live Class</small></div><button class="btn view-class" data-time="5:00 PM - 6:00 PM" disabled>View</button></div>
-    </section>
-  </main>
-
-  <dialog id="info">
-    <h2 id="infoTitle"></h2>
-    <div id="infoBody"></div>
-    <form method="dialog" class="actions"><button class="btn">Close</button></form>
-  </dialog>
-
-  <div class="toast" role="status"></div>
-  <script src="dashboard.js"></script>
-</body>
-</html>
+<aside class="sidebar">
+  <div class="logo">TWI</div>
+  <nav><a class="active" href="dashboard.html">Dashboard</a>
+  <a href="../all student/all-student.html">All students</a>
+  <a href="dashboard.html?view=pending">Incomplete registrations</a>
+  <a href="dashboard.html?view=messages">Contact requests</a></nav>
+  <div class="bottom"><button class="logout">Sign out</button></div>
+</aside>
+<main>
+<header class="topbar"><button class="menu" aria-label="Menu">☰</button><h1>Admin dashboard</h1><button id="refresh">Refresh</button></header>
+<div id="metrics">
+<button data-view="students">Students<strong>—</strong></button>
+<button data-view="enrolled">Enrolled<strong>—</strong></button>
+<button data-view="pending">Incomplete<strong>—</strong></button>
+<button data-view="messages">Contact requests<strong>—</strong></button>
+</div>
+<h2 id="heading">Students</h2>
+<form id="filter"><input id="query" type="search" aria-label="Search records" placeholder="Search by name, email or phone" maxlength="100"><button>Search</button></form>
+<p id="notice" role="status">Checking access…</p>
+<div class="table-wrap"><table><thead></thead><tbody></tbody></table></div>
+<footer><button id="prev" disabled>Previous</button><span id="page"></span><button id="next" disabled>Next</button></footer>
+</main>
+<script src="dashboard.js"></script></body></html>

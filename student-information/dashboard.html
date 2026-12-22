@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My dashboard | TWI Solutions</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f2;color:#12372b;font:16px/1.55 system-ui,sans-serif}
+header,main{max-width:960px;margin:auto;padding:24px}header{display:flex;align-items:center;justify-content:space-between}
+a,button{color:#154b39;font:inherit}button{background:transparent;border:1px solid #aac5b9;border-radius:24px;padding:7px 17px;cursor:pointer}
+section{background:#103d30;color:white;padding:clamp(24px,5vw,48px);border-radius:22px}h1{margin:.2em 0;font-size:clamp(26px,4vw,40px);overflow-wrap:anywhere}
+small,dt{font-size:13px;letter-spacing:.05em;font-weight:600}small{color:#bfe5bf}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}dl div{background:white;border-radius:16px;padding:20px}dd{margin:8px 0 0;font-size:19px;overflow-wrap:anywhere}dt{color:#496d60}
+</style>
+<script src="../twi-config.js"></script><script src="../student-api.js"></script>
+<script defer src="dashboard.js"></script>
+</head>
+<body>
+<header><strong>TWI Solutions</strong><button id="logout">Sign out</button></header>
+<main><p id="loading" role="status">Loading your enrollment…</p>
+<div id="details" hidden><section><small>STUDENT DASHBOARD</small><h1 id="welcome"></h1><span id="identifier"></span></section>
+<h2>My course</h2><dl id="course"></dl><h2>My profile</h2><dl id="profile"></dl>
+<a href="/">Return to homepage</a></div></main>
+</body></html>

@@ -319,3 +319,13 @@ select#overview{padding:10px 14px;border:1px solid #999;border-radius:8px;backgr
 .hidden{
   display:none
 }
+main{min-width:0}main button,#filter input{border:1px solid #ccd9d1;padding:10px 14px;background:white;border-radius:10px}
+#metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:24px 0}
+#metrics button{text-align:left;padding:18px}#metrics strong{display:block;font-size:28px;margin-top:12px}
+#metrics [aria-pressed=true],#filter button{background:#103b2b;color:white}
+#filter,footer{display:flex;align-items:center;gap:10px;margin:16px 0}#filter input{width:min(380px,75%);min-width:0}
+.table-wrap{overflow:auto;margin-top:12px}table{border-collapse:collapse;width:100%;text-align:left}
+td,th{border-bottom:1px solid #dae4dc;padding:14px 10px;line-height:1.35;min-width:120px;max-width:310px;overflow-wrap:anywhere}
+th{background:#edf5ee}td.message{min-width:260px;white-space:pre-wrap}
+footer{justify-content:flex-end}button:disabled{opacity:.5;cursor:default}
+@media(max-width:650px){h1{font-size:18px}#metrics{grid-template-columns:1fr 1fr}#metrics button{padding:12px}}

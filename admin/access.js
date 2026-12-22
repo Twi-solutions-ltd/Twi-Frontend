@@ -28,6 +28,7 @@
       if (!response.ok || (await response.json()).data?.role !== "admin") throw Error();
       if (localStorage.getItem("twi_token") !== token) return location.reload();
       lock.disabled = true;
+      window.dispatchEvent(new Event("twi-admin-ready"));
     } catch {
       const message = document.createElement("p");
       message.textContent = "Couldn’t verify admin access. ";

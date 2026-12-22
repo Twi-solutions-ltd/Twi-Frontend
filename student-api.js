@@ -34,20 +34,25 @@ window.studentApi = (() => {
     if (!row) { location.replace(choose); throw Error("Choose an available course."); }
     return row;
   }
-  function summary(row) {
+  function summary(row, fresh = false) {
     sessionStorage.removeItem(key);
-    const card = document.createElement("section");
-    card.style.cssText = "margin:10vh auto;max-width:480px;padding:32px;background:white;color:#15352b;border-radius:18px;line-height:1.8";
+    const destination = "../student-information/dashboard.html";
+    if (!fresh) return location.replace(destination);
+    const card = document.createElement("main");
+    card.style.cssText = "max-width:540px;margin:10vh auto;padding:36px;background:white;border-radius:20px;color:#103b2b;line-height:1.7";
     const title = document.createElement("h1");
-    title.textContent = row.course_name;
-    const details = document.createElement("p");
-    details.textContent = [row.student_id, row.cohort, row.status].filter(Boolean).join(" · ");
-    const button = document.createElement("button");
-    button.textContent = "Sign out";
-    button.className = "btn-continue";
-    button.onclick = signOut;
-    card.append("Your enrollment", title, details, button);
+    title.textContent = "Enrollment complete";
+    const course = document.createElement("p");
+    course.textContent = row.course_name;
+    const id = document.createElement("h2");
+    id.textContent = "Student ID • " + (row.student_id || "Pending");
+    const link = document.createElement("a");
+    link.href = destination;
+    link.textContent = "Continue to dashboard →";
+    link.style.cssText = "display:block;text-align:center;margin-top:24px;background:#10583c;color:white;padding:14px;border-radius:10px";
+    card.append(title, course, id, link);
     document.body.replaceChildren(card);
+    link.focus();
   }
   function error(e) {
     let msg = document.getElementById("studentError");
@@ -66,5 +71,5 @@ window.studentApi = (() => {
     msg.scrollIntoView();
   }
   window.addEventListener("pageshow", e => { if (e.persisted) location.reload(); });
-  return { api, key, course, summary, error, free };
+  return { signOut, api, key, course, summary, error, free };
 })();

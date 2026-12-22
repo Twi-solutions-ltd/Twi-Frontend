@@ -227,6 +227,10 @@ window.addEventListener('click', () => {
       const stateOfResidence = selected("stateDropdown").textContent.trim();
       if (!dobInput.value || gender === "Gender" || stateOfResidence === "State of Residence")
         throw Error("Choose your birth date, gender and state.");
+      const phone = field("phone").value.trim();
+      if (!/^\+?[0-9 ()-]+$/.test(phone) || !/^\d{7,15}$/.test(phone.replace(/\D/g, "")))
+        throw Error("Enter a phone number with 7 to 15 digits.");
+      if (!field("employment").value.trim()) throw Error("Enter your employment status.");
       await api("profile", "PUT", {
         preferredName: field("preferredName").value.trim(),
         dateOfBirth: dobInput.value.split("/").map(v => v.trim()).reverse().join("-"),
