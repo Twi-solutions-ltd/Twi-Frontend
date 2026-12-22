@@ -6,7 +6,7 @@
   let page = 1, serial = 0, ready = false;
   const query = get("query");
   query.value = (args.get("q") || "").slice(0,100);
-  const students = {preferred_name:"Name",student_id:"Student ID",email:"Email",phone:"Phone",stage:"Progress",course:"Course",enrollment_status:"Enrollment status",created_at:"Registered"};
+  const students = {preferred_name:"Name",username:"Username",student_id:"Student ID",email:"Email",phone:"Phone",stage:"Progress",course:"Course",enrollment_status:"Enrollment status",created_at:"Registered"};
   const messages = {created_at:"Received",name:"Name",email:"Email",phone:"Phone",message:"Message"};
   function cell(row, tag, text, field) {
     const el = document.createElement(tag);
@@ -30,6 +30,7 @@
     }
     const fields = view === "messages" ? messages : students;
     for (const [key,label] of Object.entries(fields)) cell(head,"th",label,key);
+    if (view !== "messages") cell(head,"th","Access","access");
     const params = new URLSearchParams({view, page, q:query.value.trim()});
     try {
       const response = await window.twiFetch(window.TWI_API_ORIGIN + "/api/admin/records?" + params, {
@@ -47,6 +48,15 @@
           const value = key === "created_at" ? new Date(item[key]).toLocaleString("en-GB") : item[key];
           cell(row,"td",value,key);
         }
+        if (view !== "messages") {
+          const cell = row.insertCell();
+          if (item.eligible) {
+            const button = document.createElement("button");
+            button.textContent = "Make admin";
+            button.onclick = () => openPromotion(item);
+            cell.append(button);
+          } else cell.textContent = "Unavailable";
+        }
         document.querySelector("tbody").append(row);
       }
       get("notice").textContent = data.data.length ? "Updated " + new Date().toLocaleTimeString() : "No matching records.";
@@ -57,6 +67,46 @@
       if (request === serial) get("notice").textContent = "Unable to load records. Select Refresh to retry.";
     }
   }
+  const dialog = get("promoteDialog");
+  let target, busy = false;
+  function openPromotion(item) {
+    target = {id:String(item.id),email:item.email};
+    get("promotionResult").textContent = get("promotionError").textContent = "";
+    get("recipient").textContent = [item.preferred_name,item.email,item.student_id].filter(Boolean).join(" • ");
+    get("promoteForm").reset();
+    dialog.showModal();
+    get("actorPassword").focus();
+  }
+  get("cancelPromotion").onclick = () => dialog.close();
+  dialog.oncancel = e => { if (busy) e.preventDefault(); };
+  dialog.onclose = () => { get("promoteForm").reset(); target = null; };
+  get("promoteForm").onsubmit = async event => {
+    event.preventDefault();
+    if (busy || !target) return;
+    busy = true;
+    get("cancelPromotion").disabled = get("confirmPromotion").disabled = true;
+    get("confirmPromotion").textContent = "Confirming…";
+    get("promotionError").textContent = "";
+    try {
+      const response = await window.twiFetch(window.TWI_API_ORIGIN + "/api/admin/promote", {
+        method:"POST", headers:{"Content-Type":"application/json",Authorization:"Bearer " + localStorage.getItem("twi_token")},
+        body:JSON.stringify({...target,password:get("actorPassword").value})
+      });
+      if (response.status === 401) return location.replace("../../twi-login/login.html");
+      const result = await response.json();
+      if (!response.ok || !result.success) throw Error(result.message || "Unable to confirm access. Refresh the list.");
+      get("promotionResult").textContent = result.data.email + " is now an admin. Ask them to sign out and back in.";
+      dialog.close();
+      await load();
+    } catch (error) {
+      get("promotionError").textContent = error.message;
+    } finally {
+      busy = false;
+      get("actorPassword").value = "";
+      get("cancelPromotion").disabled = get("confirmPromotion").disabled = false;
+      get("confirmPromotion").textContent = "Make admin";
+    }
+  };
   window.addEventListener("twi-admin-ready", () => { ready = true; load(); });
   document.querySelector(".menu").onclick = () => document.querySelector(".sidebar").classList.toggle("open");
   cards.forEach(card => card.onclick = () => { view = card.dataset.view; page=1; query.value=""; load(); });

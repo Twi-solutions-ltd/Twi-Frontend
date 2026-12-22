@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <link rel="icon" type="image/png" href="/images/twi-logo.png">
   <script src="../../twi-config.js"></script>
   <style id="admin-lock">html body {visibility:hidden!important}</style>
   <script src="../access.js" defer></script>
@@ -32,5 +33,18 @@
 <p id="notice" role="status">Checking access…</p>
 <div class="table-wrap"><table><thead></thead><tbody></tbody></table></div>
 <footer><button id="prev" disabled>Previous</button><span id="page"></span><button id="next" disabled>Next</button></footer>
+<p id="promotionResult" role="status"></p>
+<dialog id="promoteDialog" aria-labelledby="promoteTitle">
+  <form id="promoteForm">
+    <h2 id="promoteTitle">Grant admin access?</h2>
+    <p id="recipient"></p>
+    <p>This person will see student records and contact messages, and can make other people admins. Their account will leave the student list.</p>
+    <label for="actorPassword">Your TWI password</label>
+    <input id="actorPassword" type="password" required autocomplete="current-password">
+    <p id="promotionError" role="alert"></p>
+    <div><button type="button" id="cancelPromotion">Cancel</button>
+    <button type="submit" id="confirmPromotion">Make admin</button></div>
+  </form>
+</dialog>
 </main>
 <script src="dashboard.js"></script></body></html>

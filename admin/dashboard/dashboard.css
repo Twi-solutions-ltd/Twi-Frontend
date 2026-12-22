@@ -329,3 +329,11 @@ td,th{border-bottom:1px solid #dae4dc;padding:14px 10px;line-height:1.35;min-wid
 th{background:#edf5ee}td.message{min-width:260px;white-space:pre-wrap}
 footer{justify-content:flex-end}button:disabled{opacity:.5;cursor:default}
 @media(max-width:650px){h1{font-size:18px}#metrics{grid-template-columns:1fr 1fr}#metrics button{padding:12px}}
+#promoteDialog{margin:auto;border:none;border-radius:18px;width:min(92vw,440px);padding:24px;color:#103b2b}
+#promoteDialog::backdrop{background:#09251888}
+#promoteForm{display:grid;gap:16px;line-height:1.45;overflow-wrap:anywhere}
+#recipient,#promotionResult{font-weight:600;overflow-wrap:anywhere}
+#actorPassword{width:100%;min-width:0;padding:12px;border:1px solid #859a91;border-radius:8px}
+#promotionError{color:#a12b22}
+#promoteForm div{display:flex;justify-content:flex-end;gap:10px}
+#confirmPromotion,tbody button{background:#103b2b;color:white;white-space:nowrap}
