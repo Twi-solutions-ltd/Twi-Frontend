@@ -9,7 +9,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard | TWI Admin</title>
   <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="dashboard.css?v=matric1">
 </head>
 <body>
 <aside class="sidebar">
@@ -38,7 +38,7 @@
   <form id="promoteForm">
     <h2 id="promoteTitle">Grant admin access?</h2>
     <p id="recipient"></p>
-    <p>This person will see student records and contact messages, and can make other people admins. Their account will leave the student list.</p>
+    <p>This person will see student records and contact messages, and can make other people admins. Their account will leave the student list and their matric number will become available.</p>
     <label for="actorPassword">Your TWI password</label>
     <input id="actorPassword" type="password" required autocomplete="current-password">
     <p id="promotionError" role="alert"></p>
@@ -46,5 +46,24 @@
     <button type="submit" id="confirmPromotion">Make admin</button></div>
   </form>
 </dialog>
+<dialog id="studentAction" aria-labelledby="actionTitle">
+  <form id="studentForm">
+    <h2 id="actionTitle"></h2>
+    <strong id="studentRecipient"></strong>
+    <p id="actionExplanation"></p>
+    <label id="numberLabel">Available matric number
+      <select id="vacancy" required></select>
+    </label>
+    <label id="confirmationLabel">Type the student's email to confirm deletion
+      <input id="confirmation" type="email" autocomplete="off" required>
+    </label>
+    <label>Your TWI admin password
+      <input id="adminSecret" type="password" required autocomplete="current-password">
+    </label>
+    <p id="actionError" role="alert"></p>
+    <div><button type="button" id="cancelAction">Cancel</button>
+    <button type="submit" id="saveAction"></button></div>
+  </form>
+</dialog>
 </main>
-<script src="dashboard.js"></script></body></html>
+<script src="dashboard.js?v=matric1"></script></body></html>

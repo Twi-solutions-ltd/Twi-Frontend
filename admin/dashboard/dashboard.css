@@ -337,3 +337,14 @@ footer{justify-content:flex-end}button:disabled{opacity:.5;cursor:default}
 #promotionError{color:#a12b22}
 #promoteForm div{display:flex;justify-content:flex-end;gap:10px}
 #confirmPromotion,tbody button{background:#103b2b;color:white;white-space:nowrap}
+#studentAction{margin:auto;width:min(94vw,480px);padding:24px;border:0;border-radius:16px;color:#103b2b}
+#studentAction::backdrop{background:#08261599}
+#studentForm{display:grid;gap:16px;line-height:1.45;overflow-wrap:anywhere}
+#studentForm input,#studentForm select{display:block;width:100%;padding:10px;border:1px solid #859a91;border-radius:8px;margin-top:6px}
+#studentForm [hidden]{display:none}
+#studentForm div{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+#studentForm label{min-width:0}
+#actionError{color:#98221b}
+#saveAction{background:#103b2b;color:white}
+tbody td:first-child button{margin:3px 0;width:100%}
+#saveAction.danger,tbody button.danger{background:#fff2ef;color:#991e14;border-color:#e6b4ab}

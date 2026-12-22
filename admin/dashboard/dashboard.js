@@ -30,7 +30,8 @@
     }
     const fields = view === "messages" ? messages : students;
     for (const [key,label] of Object.entries(fields)) cell(head,"th",label,key);
-    if (view !== "messages") cell(head,"th","Access","access");
+    if (view !== "messages") cell(head,"th","Actions","access");
+    if (view !== "messages") head.prepend(head.lastElementChild);
     const params = new URLSearchParams({view, page, q:query.value.trim()});
     try {
       const response = await window.twiFetch(window.TWI_API_ORIGIN + "/api/admin/records?" + params, {
@@ -55,7 +56,17 @@
             button.textContent = "Make admin";
             button.onclick = () => openPromotion(item);
             cell.append(button);
-          } else cell.textContent = "Unavailable";
+            const assign = document.createElement("button");
+            assign.textContent = "Assign number";
+            assign.onclick = () => manage(item,"assign");
+            cell.append(assign);
+          }
+          const remove = document.createElement("button");
+          remove.className = "danger";
+          remove.textContent = "Delete student";
+          remove.onclick = () => manage(item,"delete");
+          cell.append(remove);
+          row.prepend(cell);
         }
         document.querySelector("tbody").append(row);
       }
@@ -67,6 +78,71 @@
       if (request === serial) get("notice").textContent = "Unable to load records. Select Refresh to retry.";
     }
   }
+  const modal = get("studentAction");
+  const form = get("studentForm");
+  const save = get("saveAction");
+  let selected, working = false;
+  function authHeaders() {
+    return {Authorization:"Bearer " + localStorage.getItem("twi_token"), "Content-Type":"application/json"};
+  }
+  async function manage(item, action) {
+    const deleting = action === "delete";
+    const choice = {action,id:String(item.id),email:item.email,current:item.student_id};
+    selected = choice;
+    form.reset();
+    get("promotionResult").textContent = get("actionError").textContent = "";
+    get("studentRecipient").textContent = [item.preferred_name,item.email,item.student_id].filter(Boolean).join(" • ");
+    get("actionTitle").textContent = deleting ? "Permanently delete student?" : "Assign a matric number";
+    get("actionExplanation").textContent = deleting
+      ? "This removes the account, login methods, profile and enrollment. The number becomes available. This cannot be undone."
+      : "The current number will become available. Check any certificates and attendance records first.";
+    get("confirmationLabel").hidden = get("confirmation").disabled = !deleting;
+    get("numberLabel").hidden = get("vacancy").disabled = deleting;
+    get("vacancy").replaceChildren(new Option("Choose a number",""));
+    save.disabled = !deleting;
+    save.classList.toggle("danger",deleting);
+    save.textContent = deleting ? "Delete permanently" : "Assign number";
+    modal.showModal();
+    if (deleting) return get("confirmation").focus();
+    try {
+      const response = await window.twiFetch(window.TWI_API_ORIGIN + "/api/admin/vacancies", {headers:authHeaders(),cache:"no-store"});
+      const data = await response.json();
+      if (selected !== choice) return;
+      if (!response.ok || !data.data?.length) throw Error("No available numbers found. Check the migration and refresh.");
+      data.data.forEach(id => get("vacancy").add(new Option(id,id)));
+      save.disabled = false;
+    } catch (err) { if (selected === choice) get("actionError").textContent = err.message; }
+  }
+  get("cancelAction").onclick = () => modal.close();
+  modal.oncancel = event => { if (working) event.preventDefault(); };
+  modal.onclose = () => { form.reset(); selected = null; };
+  form.onsubmit = async event => {
+    event.preventDefault();
+    if (!selected || working || save.disabled) return;
+    const confirmation = get("confirmation").value.trim();
+    if (selected.action==="delete" && confirmation !== selected.email) {
+      get("actionError").textContent = "Enter the exact email shown above.";
+      return;
+    }
+    working = save.disabled = get("cancelAction").disabled = true;
+    get("actionError").textContent = "Processing…";
+    try {
+      const response = await window.twiFetch(window.TWI_API_ORIGIN + "/api/admin/student-action", {
+        method:"POST",headers:authHeaders(),body:JSON.stringify({...selected,confirmation,
+          number:get("vacancy").value,password:get("adminSecret").value})
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw Error(result.message || "Refresh to check the student record.");
+      get("promotionResult").textContent = result.message;
+      modal.close();
+      page = 1;
+      await load();
+    } catch (err) { get("actionError").textContent = err.message; }
+    finally {
+      get("adminSecret").value = "";
+      working = save.disabled = get("cancelAction").disabled = false;
+    }
+  };
   const dialog = get("promoteDialog");
   let target, busy = false;
   function openPromotion(item) {
