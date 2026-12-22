@@ -208,6 +208,10 @@ window.addEventListener('click', () => {
   form.inert = true;
   await course();
   const profile = await api("profile");
+  if (!profile) {
+    const user = JSON.parse(localStorage.getItem("twi_user") || "{}");
+    field("preferredName").value = [user.first_name, user.surname].filter(Boolean).join(" ");
+  }
   if (profile) {
     field("preferredName").value = profile.preferred_name;
     field("phone").value = profile.phone || "";

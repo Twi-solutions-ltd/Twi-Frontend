@@ -10,8 +10,7 @@
 
 
 
-    <!-- Official Google Identity SDK -->
-    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <meta name="referrer" content="no-referrer">
   <style>
       #recovery [hidden] {display:none!important}
       .reset-link {background:transparent;color:#126643;border:0;font:inherit;font-weight:600;cursor:pointer;padding:8px 0}
@@ -62,12 +61,12 @@
 
       <form id="login-form">
         <div class="form-group" id="signinEmailGroup">
-          <label for="signinEmail">Email Address</label>
+          <label for="signinEmail">Email or username</label>
           <input
-            type="email"
+            type="text" autocomplete="username"
             id="signinEmail"
             name="email"
-            placeholder=""
+            placeholder="Email or username"
             required
           />
         </div>
@@ -83,7 +82,7 @@
             required
           />
           <span class="error-msg" id="signinError"
-            >Invalid email or password</span
+            >Invalid email, username or password</span
           >
         </div>
 
@@ -136,7 +135,7 @@
 
       <div class="auth-header">
         <h2>Create your account</h2>
-        <p>Register with your email and password. You’ll enter your name during profile setup.</p>
+        <p>Enter your details or continue with Google.</p>
       </div>
 
       <!-- Signup Google Button -->
@@ -159,7 +158,7 @@
             d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58C13.47.89 11.43 0 9 0 5.48 0 2.44 2.02.96 4.95l3.01 2.33c.71-2.13 2.69-3.7 5.03-3.7z"
           />
         </svg>
-        Continue with google
+        Continue with Google
       </button>
 
       <div class="divider">
@@ -167,6 +166,20 @@
       </div>
 
       <form id="signup-form">
+        <div class="form-group">
+          <label for="signupFirst">First name</label>
+          <input type="text" id="signupFirst" name="firstName" required maxlength="80" autocomplete="given-name">
+        </div>
+        <div class="form-group">
+          <label for="signupSurname">Surname</label>
+          <input type="text" id="signupSurname" name="surname" required maxlength="80" autocomplete="family-name">
+        </div>
+        <div class="form-group">
+          <label for="signupUsername">Username</label>
+          <input type="text" id="signupUsername" name="username" autocomplete="username" required
+            minlength="3" maxlength="30" pattern="[A-Za-z0-9_]{3,30}" autocapitalize="none" spellcheck="false">
+          <small>Use 3–30 letters, numbers or underscores.</small>
+        </div>
         <div class="form-group">
           <label for="signupEmail">Email Address</label>
           <input
@@ -242,6 +255,33 @@
       </form>
     </div>
 
+    <section id="googleModal" class="auth-card hidden">
+      <div class="auth-header"><h2 id="googleTitle">Continue with Google</h2><p id="googleEmail"></p></div>
+      <form id="googleForm">
+        <fieldset id="googleNames" disabled hidden style="border:0">
+        <div class="form-group">
+          <label for="googleFirst">First name</label>
+          <input type="text" id="googleFirst" name="firstName" required maxlength="80" autocomplete="given-name">
+        </div>
+        <div class="form-group">
+          <label for="googleSurname">Surname</label>
+          <input type="text" id="googleSurname" name="surname" required maxlength="80" autocomplete="family-name">
+        </div>
+        <div class="form-group">
+          <label for="googleUsername">Username</label>
+          <input type="text" id="googleUsername" name="username" autocomplete="username" required
+            minlength="3" maxlength="30" pattern="[A-Za-z0-9_]{3,30}" autocapitalize="none" spellcheck="false">
+          <small>Use 3–30 letters, numbers or underscores.</small>
+        </div>
+        </fieldset>
+        <div id="googleLink" class="form-group" hidden>
+          <label for="twiPassword">Confirm your existing TWI password to link Google</label>
+          <input type="password" id="twiPassword" name="password" autocomplete="current-password" disabled required>
+        </div>
+        <button class="btn-continue" type="submit">Continue</button>
+      </form>
+      <a href="login.html" class="reset-link">Back to sign in</a>
+    </section>
     <!-- JavaScript Files -->
    <script src="script.js" defer></script>
 <script src="js/auth.js" defer></script>

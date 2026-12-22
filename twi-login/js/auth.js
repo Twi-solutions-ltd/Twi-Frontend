@@ -90,6 +90,9 @@ connectForm("signup-form", async (fields) => {
     }
 
     const registration = await postAuth("/api/auth/register", {
+        firstName: fields.get("firstName").trim(),
+        surname: fields.get("surname").trim(),
+        username: fields.get("username").trim().toLowerCase(),
         email,
         password
     });
@@ -124,10 +127,14 @@ connectForm("login-form", async (fields) => {
     const password = fields.get("password");
 
     const result = await postAuth("/api/auth/login", {
-        email,
+        identifier: email,
         password
     });
 
+    finishLogin(result);
+});
+
+function finishLogin(result) {
     const token = result.data?.token;
     const user = result.data?.user;
 
@@ -154,7 +161,7 @@ connectForm("login-form", async (fields) => {
     }
 
     window.location.assign("../profile-setup/profile-setup.html");
-});
+}
 
 // EMAIL VERIFICATION
 connectForm("otp-form", async () => {
@@ -257,20 +264,67 @@ function startResendTimer() {
     }, 1000);
 }
 
-
-// GOOGLE LOGIN
-function connectGoogleButtons() {
-    const googleBtnSignin = document.getElementById("googleBtnSignin");
-    const googleBtnSignup = document.getElementById("googleBtnSignup");
-
-    function googleLogin() {
-        window.twiNavigate("Opening Google sign-in…");
-        window.location.href =
-            window.TWI_API_ORIGIN + "/api/auth/google";
+// Only a short-lived ticket returns in the fragment. The session token arrives by POST.
+(() => {
+    const get = id => document.getElementById(id);
+    const hex = bytes => Array.from(bytes, b => b.toString(16).padStart(2,"0")).join("");
+    async function begin() {
+        try {
+            const verifier = hex(crypto.getRandomValues(new Uint8Array(32)));
+            const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier));
+            sessionStorage.setItem("twiGoogleVerifier", verifier);
+            const params = new URLSearchParams({
+                challenge: hex(new Uint8Array(digest)),
+                host: location.hostname === "www.twisolution.com" ? "www" : "root"
+            });
+            window.twiNavigate("Opening Google sign-in…");
+            location.assign(API_BASE_URL + "/api/auth/google?" + params);
+        } catch {
+            showMessage("Open TWI over HTTPS and allow browser storage to use Google.",
+                get("signupModal").classList.contains("hidden") ? "signinModal" : "signupModal", true);
+        }
     }
-
-    googleBtnSignin?.addEventListener("click", googleLogin);
-    googleBtnSignup?.addEventListener("click", googleLogin);
-}
-
-connectGoogleButtons();
+    get("googleBtnSignin").onclick = get("googleBtnSignup").onclick = begin;
+    const params = new URLSearchParams(location.hash.slice(1));
+    const ticket = params.get("ticket");
+    if (!ticket && !params.has("error")) return;
+    history.replaceState(null,"",location.pathname);
+    const verifier = sessionStorage.getItem("twiGoogleVerifier");
+    sessionStorage.removeItem("twiGoogleVerifier");
+    if (!ticket || !verifier) {
+        const errors = {
+            cancelled:"Google sign-in was cancelled.",
+            config:"Google sign-in is not configured. Contact TWI support.",
+            failed:"Google verification failed. Please try again."
+        };
+        showMessage(errors[params.get("error")] || "Google sign-in expired. Try again in this tab.", "signinModal", true);
+        return;
+    }
+    const form = get("googleForm");
+    const submit = form.querySelector("button");
+    async function exchange(details = {}) {
+        submit.disabled = true;
+        try {
+            const result = await postAuth("/api/auth/google/exchange", {ticket,verifier,...details});
+            const data = result.data;
+            if (!data.step) return finishLogin(result);
+            const link = data.step === "link";
+            get("signinModal").classList.add("hidden");
+            get("googleModal").classList.remove("hidden");
+            get("googleTitle").textContent = link ? "Link your Google account" : "Complete registration";
+            get("googleEmail").textContent = data.email;
+            get("googleNames").disabled = get("googleNames").hidden = link;
+            get("googleLink").hidden = get("twiPassword").disabled = !link;
+            get("googleFirst").value = data.firstName || "";
+            get("googleSurname").value = data.surname || "";
+            submit.textContent = link ? "Link Google and sign in" : "Create account";
+        } catch (err) {
+            showMessage(err.message, get("googleModal").classList.contains("hidden") ? "signinModal" : "googleModal", true);
+        } finally { submit.disabled = false; }
+    }
+    form.onsubmit = event => {
+        event.preventDefault();
+        if (!submit.disabled) exchange(Object.fromEntries(new FormData(form)));
+    };
+    exchange();
+})();

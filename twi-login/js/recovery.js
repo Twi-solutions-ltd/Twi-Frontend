@@ -20,7 +20,7 @@
     request.hidden = false;
     change.hidden = true;
     status.textContent = "";
-    byId("resetEmail").value = byId("signinEmail").value;
+    byId("resetEmail").value = byId("signinEmail").value.includes("@") ? byId("signinEmail").value : "";
     byId("resetEmail").focus();
   };
   byId("backToLogin").onclick = back;

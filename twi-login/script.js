@@ -16,7 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (new URLSearchParams(location.search).get("mode") === "signup") open("signupModal");
     get("resumeVerification").onclick = () => {
         const field = get("signinEmail");
-        if (!field.value.trim() || !field.checkValidity()) {
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value.trim())) {
             showMessage("Enter your registered email above, then select Verify your email.", "signinModal", true);
             field.focus();
             return;
