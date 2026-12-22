@@ -32,7 +32,7 @@
     for (const [key,label] of Object.entries(fields)) cell(head,"th",label,key);
     const params = new URLSearchParams({view, page, q:query.value.trim()});
     try {
-      const response = await fetch(window.TWI_API_ORIGIN + "/api/admin/records?" + params, {
+      const response = await window.twiFetch(window.TWI_API_ORIGIN + "/api/admin/records?" + params, {
         headers:{Authorization:"Bearer " + token},cache:"no-store"
       });
       if (request !== serial) return;

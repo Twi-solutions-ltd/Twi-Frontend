@@ -18,7 +18,7 @@ window.studentApi = (() => {
     }
     const headers = { Authorization: "Bearer " + token };
     if (body) headers["Content-Type"] = "application/json";
-    const response = await fetch(window.TWI_API_ORIGIN + "/api/" + path, {
+    const response = await window.twiFetch(window.TWI_API_ORIGIN + "/api/" + path, {
       method, headers, body: JSON.stringify(body), cache: "no-store"
     });
     const result = await response.json();

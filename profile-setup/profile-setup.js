@@ -22,6 +22,7 @@
     card.setAttribute("role","button");
     card.onclick = () => {
       sessionStorage.setItem(key, String(c.id));
+      window.twiNavigate("Opening student information…");
       location.assign("../student-information/student-info.html");
     };
     card.onkeydown = e => {

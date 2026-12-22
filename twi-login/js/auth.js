@@ -24,7 +24,7 @@ function showMessage(text, modalId, isError = false) {
 
 // Send requests to the backend
 async function postAuth(path, body) {
-    const response = await fetch(`${API_BASE_URL}${path}`, {
+    const response = await window.twiFetch(`${API_BASE_URL}${path}`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
@@ -264,6 +264,7 @@ function connectGoogleButtons() {
     const googleBtnSignup = document.getElementById("googleBtnSignup");
 
     function googleLogin() {
+        window.twiNavigate("Opening Google sign-in…");
         window.location.href =
             window.TWI_API_ORIGIN + "/api/auth/google";
     }

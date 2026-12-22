@@ -17,12 +17,10 @@
     lock.disabled = false;
     const token = localStorage.getItem("twi_token");
     if (!token) return logout();
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 20000);
     try {
-      const response = await fetch(window.TWI_API_ORIGIN + "/api/admin/me", {
+      const response = await window.twiFetch(window.TWI_API_ORIGIN + "/api/admin/me", {
         headers: { Authorization: "Bearer " + token },
-        cache: "no-store", signal: controller.signal
+        cache: "no-store"
       });
       if (response.status === 401 || response.status === 403) return logout();
       if (!response.ok || (await response.json()).data?.role !== "admin") throw Error();
@@ -41,7 +39,7 @@
       message.append(retry, " ", exit);
       document.body.replaceChildren(message);
       lock.disabled = true;
-    } finally { clearTimeout(timer); }
+    }
   }
   window.addEventListener("pagehide", () => { lock.disabled = false; });
   window.addEventListener("pageshow", e => { if (e.persisted) check(); });
