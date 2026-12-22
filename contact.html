@@ -6,8 +6,47 @@
   <title>TWI Contact-Us</title>
   <link rel="stylesheet" href="contact.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/account-nav.css">
+  <script defer src="/account-nav.js"></script>
 </head>
 <body>
+  <header class="header">
+      <img src="images/twi-logo.png" alt="Twi Logo" class="logo" />
+
+      <!-- Hamburger Menu -->
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="main-nav"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Navigation Links -->
+      <nav id="main-nav">
+        <a href="/">Home</a>
+        <a href="aboutus.html">About US</a>
+        <a href="/#programmes">Programmes</a>
+        <a
+          href="https://chat.whatsapp.com/BejCC3B2L5u98AtR60w5yk?s=cl&p=i&iam=2"
+          >Community</a
+        >
+        <a href="contact.html">Contact US</a>
+        <a href="/twi-login/login.html?mode=signup" class="register">Register for free</a>
+        <a href="/twi-login/login.html" class="sign-in">Log in</a>
+      </nav>
+      <a id="twi-profile" hidden href="/student-information/dashboard.html">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="8" r="4"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/>
+        </svg>
+        My Profile
+      </a>
+    </header>
+  <script src="/script.js" defer></script>
   <!-- CONTACT SECTION -->
 <section class="contact-section">
 
