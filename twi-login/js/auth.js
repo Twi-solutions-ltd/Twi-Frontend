@@ -113,6 +113,7 @@ connectForm("signup-form", async (fields) => {
 });
 
 // SIGN IN
+// SIGN IN
 connectForm("login-form", async (fields) => {
     const email = fields.get("email").trim().toLowerCase();
     const password = fields.get("password");
@@ -122,26 +123,32 @@ connectForm("login-form", async (fields) => {
         password
     });
 
-    const token =
-        result.token ||
-        result.accessToken ||
-        result.data?.token ||
-        result.data?.accessToken;
+    const token = result.data?.token;
+    const user = result.data?.user;
 
-    if (token) {
-        sessionStorage.setItem("twiToken", token);
-        localStorage.setItem("twi_token", token);
+    if (!token || !user) {
+        throw new Error("Invalid login response. Please try again.");
     }
 
-    const user = result.user || result.data?.user;
-
-    if (user) {
-        localStorage.setItem("twi_user", JSON.stringify(user));
+    if (!["admin", "student"].includes(user.role)) {
+        throw new Error("Unable to determine your account role.");
     }
 
-    showMessage("Login successful. Redirecting...", "signinModal");
+    sessionStorage.setItem("twiToken", token);
+    localStorage.setItem("twi_token", token);
+    localStorage.setItem("twi_user", JSON.stringify(user));
 
-    window.location.assign("../dashboard.html");
+    showMessage(
+        "Login successful. Redirecting...",
+        "signinModal"
+    );
+
+    if (user.role === "admin") {
+        window.location.assign("../admin/dashboard/dashboard.html");
+        return;
+    }
+
+    window.location.assign("../profile-setup/profile-setup.html");
 });
 
 // EMAIL VERIFICATION
