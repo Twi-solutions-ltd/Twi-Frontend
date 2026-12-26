@@ -12,16 +12,27 @@
   <link rel="stylesheet" href="dashboard.css?v=roles2">
 </head>
 <body>
-<aside class="sidebar">
-  <div class="logo">TWI</div>
-  <nav><a class="active" href="dashboard.html">Dashboard</a>
-  <a href="../all student/all-student.html">All students</a>
-  <a href="dashboard.html?view=admins">All admins</a>
-  <a href="dashboard.html?view=suspended">Suspended students</a>
-  <a href="dashboard.html?view=pending">Incomplete registrations</a>
-  <a href="dashboard.html?view=messages">Contact requests</a></nav>
-  <div class="bottom"><button class="logout">Sign out</button></div>
-</aside>
+  <aside class="sidebar">
+    <div class="logo">TWI</div>
+  
+    <nav>
+      <a class="active" href="dashboard.html?view=students">
+        Manage Students
+      </a>
+  
+      <a href="dashboard.html?view=admins">
+        Admin Management
+      </a>
+  
+      <a href="dashboard.html?view=messages">
+        Contact Requests
+      </a>
+    </nav>
+  
+    <div class="bottom">
+      <button class="logout">Sign out</button>
+    </div>
+  </aside>
 <main>
 <header class="topbar"><button class="menu" aria-label="Menu">☰</button><h1>Admin dashboard</h1><button id="refresh">Refresh</button></header>
 <div id="metrics">
