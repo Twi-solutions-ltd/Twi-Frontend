@@ -1,40 +1,62 @@
+(() => {
+  const form = document.querySelector(".contact-form");
+  const button = form.querySelector(".send-btn");
+  const status = form.querySelector(".contact-status");
+  const field = id => form.querySelector("#" + id).value.trim();
 
-const form = document.querySelector(".contact-form");
+  function show(message, error = false) {
+    status.classList.toggle("error", error);
+    status.textContent = message;
+  }
 
-if (form) {
-    form.addEventListener("submit", async (event) => {
-        event.preventDefault();
+  if (!window.TWI_API_ORIGIN || !window.twiFetch) {
+    show("The form could not load. Refresh the page or contact us on WhatsApp.", true);
+    return;
+  }
 
-        const button = form.querySelector('button[type="submit"]');
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (button.disabled) return;
 
-        const payload = {
-            name: document.getElementById("name").value.trim(),
-            email: document.getElementById("email").value.trim(),
-            phone: document.getElementById("phone").value.trim(),
-            message: document.getElementById("message").value.trim()
-        };
+    const body = {
+      name: field("name"),
+      email: field("email"),
+      phone: field("phone") || null,
+      message: field("message")
+    };
+    if (!body.name || !body.message || !body.email) {
+      show("Please enter your name, email and message.", true);
+      return;
+    }
 
-        button.disabled = true;
-        button.textContent = "Sending...";
+    button.disabled = true;
+    button.textContent = "Sending…";
+    show("");
+    try {
+      const response = await window.twiFetch(window.TWI_API_ORIGIN + "/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      const result = await response.json().catch(() => null);
+      if (response.ok && result?.success === true) {
+        form.reset();
+        show(result.message || "Thank you. We received your message.");
+      } else if (response.status === 429) {
+        show("Too many submissions. Please try again later.", true);
+      } else if (response.status === 400) {
+        show(result?.message || "Check the form details and try again.", true);
+      } else {
+        show("We couldn't confirm delivery. Please try again later or use WhatsApp.", true);
+      }
+    } catch {
+      show("We couldn't confirm delivery. Check your connection or contact us on WhatsApp.", true);
+    } finally {
+      button.disabled = false;
+      button.textContent = "Send";
+    }
+  });
 
-        try {
-            const result = await apiRequest("/api/contact", {
-                method: "POST",
-                body: JSON.stringify(payload)
-            });
-
-            alert(result.message || "Your message has been sent successfully!");
-            form.reset();
-
-        } catch (error) {
-            if (error.status === 429) {
-                alert("You have sent too many messages. Please try again later.");
-            } else {
-                alert(error.message || "Something went wrong. Please try again.");
-            }
-        } finally {
-            button.disabled = false;
-            button.textContent = "Send";
-        }
-    });
-}
+  button.disabled = false;
+  show("");
+})();

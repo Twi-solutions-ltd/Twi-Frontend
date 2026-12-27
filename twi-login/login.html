@@ -2,6 +2,8 @@
 <!doctype html>
 <html lang="en">
   <head>
+  <link rel="icon" type="image/png" href="/images/twi-logo.png">
+    <script src="../twi-config.js"></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>TWI Solutions - Authentication</title>
@@ -9,8 +11,14 @@
 
 
 
-    <!-- Official Google Identity SDK -->
-    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <meta name="referrer" content="no-referrer">
+  <style>
+      #googleForm [hidden], #recovery [hidden] {display:none!important}
+      .reset-link {background:transparent;color:#126643;border:0;font:inherit;font-weight:600;cursor:pointer;padding:8px 0}
+      .reset-link:hover {text-decoration:underline}
+      .reset-link:disabled {opacity:.6;cursor:wait}
+      #recoveryStatus {margin:12px 0;font-size:14px;line-height:1.5}
+    </style>
   </head>
 
   <body>
@@ -54,12 +62,12 @@
 
       <form id="login-form">
         <div class="form-group" id="signinEmailGroup">
-          <label for="signinEmail">Email Address</label>
+          <label for="signinEmail">Email or username</label>
           <input
-            type="email"
+            type="text" autocomplete="username"
             id="signinEmail"
             name="email"
-            placeholder="twisolutions@gmail.com"
+            placeholder="Email or username"
             required
           />
         </div>
@@ -75,18 +83,52 @@
             required
           />
           <span class="error-msg" id="signinError"
-            >Invalid email or password</span
+            >Invalid email, username or password</span
           >
         </div>
 
+        <button type="button" id="forgotBtn" class="reset-link" style="display:block;margin:0 0 16px auto">Forgot password?</button>
         <button type="submit" class="btn-continue">Continue</button>
       </form>
 
       <div class="auth-footer">
         <p>Don't have an account? <a href="#" id="toSignupLink">Sign Up</a></p>
+        <button type="button" class="reset-link" id="addGooglePassword">Set a TWI password with Google</button>
+        <button type="button" class="reset-link" id="resumeVerification">Already registered? Verify your email</button>
       </div>
     </div>
 
+    <section class="auth-card hidden" id="recovery" aria-labelledby="resetTitle">
+      <div class="auth-header">
+        <h2 id="resetTitle">Reset your password</h2>
+        <p>Use the email you registered with. If you joined with Google, choose Continue with Google on the sign-in page.</p>
+      </div>
+      <form id="requestCode">
+        <div class="form-group">
+          <label for="resetEmail">Email address</label>
+          <input type="email" id="resetEmail" autocomplete="email" required>
+        </div>
+        <button class="btn-continue" type="submit">Send reset code</button>
+      </form>
+      <form id="changePassword" hidden>
+        <div class="form-group">
+          <label for="resetCode">6-digit email code</label>
+          <input id="resetCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required>
+        </div>
+        <div class="form-group">
+          <label for="newPass">New password (8 or more characters)</label>
+          <input type="password" id="newPass" autocomplete="new-password" minlength="8" required>
+        </div>
+        <div class="form-group">
+          <label for="repeatPass">Confirm new password</label>
+          <input type="password" id="repeatPass" autocomplete="new-password" minlength="8" required>
+        </div>
+        <button class="btn-continue" type="submit">Reset password</button>
+        <button class="reset-link" id="retryCode" type="button">Resend code</button>
+      </form>
+      <p role="status" id="recoveryStatus"></p>
+      <button type="button" class="reset-link" id="backToLogin">Back to sign in</button>
+    </section>
     <!-- CREATE ACCOUNT MODAL -->
     <div class="auth-card hidden" id="signupModal">
       <button class="close-btn" id="closeSignupBtn" aria-label="Close">
@@ -95,7 +137,7 @@
 
       <div class="auth-header">
         <h2>Create your account</h2>
-        <p>Welcome! Please fill in the details to get started.</p>
+        <p>Enter your details or continue with Google.</p>
       </div>
 
       <!-- Signup Google Button -->
@@ -118,7 +160,7 @@
             d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58C13.47.89 11.43 0 9 0 5.48 0 2.44 2.02.96 4.95l3.01 2.33c.71-2.13 2.69-3.7 5.03-3.7z"
           />
         </svg>
-        Continue with google
+        Continue with Google
       </button>
 
       <div class="divider">
@@ -127,27 +169,19 @@
 
       <form id="signup-form">
         <div class="form-group">
-          <label for="firstName">First Name</label>
-          <input
-            type="text"
-            id="firstName"
-            name="firstName"
-            placeholder="Enter your first name"
-            required
-          />
+          <label for="signupFirst">First name</label>
+          <input type="text" id="signupFirst" name="firstName" required maxlength="80" autocomplete="given-name">
         </div>
-
         <div class="form-group">
-          <label for="lastName">Last Name</label>
-          <input
-            type="text"
-            id="lastName"
-            name="lastName"
-            placeholder="Enter your last name"
-            required
-          />
+          <label for="signupSurname">Surname</label>
+          <input type="text" id="signupSurname" name="surname" required maxlength="80" autocomplete="family-name">
         </div>
-
+        <div class="form-group">
+          <label for="signupUsername">Username</label>
+          <input type="text" id="signupUsername" name="username" autocomplete="username" required
+            minlength="3" maxlength="30" pattern="[A-Za-z0-9_]{3,30}" autocapitalize="none" spellcheck="false">
+          <small>Use 3–30 letters, numbers or underscores.</small>
+        </div>
         <div class="form-group">
           <label for="signupEmail">Email Address</label>
           <input
@@ -196,18 +230,18 @@
         <h2>Verify your email</h2>
         <p>
           Enter the verification code sent to your email
-          <span id="userVerifyEmail">twisolutions@gmail.com</span>
+          <span id="userVerifyEmail"></span>
         </p>
       </div>
 
       <form id="otp-form">
         <div class="otp-container">
-          <input type="text" maxlength="1" class="otp-input" autofocus />
-          <input type="text" maxlength="1" class="otp-input" />
-          <input type="text" maxlength="1" class="otp-input" />
-          <input type="text" maxlength="1" class="otp-input" />
-          <input type="text" maxlength="1" class="otp-input" />
-          <input type="text" maxlength="1" class="otp-input" />
+          <input type="text" maxlength="1" class="otp-input" inputmode="numeric" />
+          <input type="text" maxlength="1" class="otp-input" inputmode="numeric" />
+          <input type="text" maxlength="1" class="otp-input" inputmode="numeric" />
+          <input type="text" maxlength="1" class="otp-input" inputmode="numeric" />
+          <input type="text" maxlength="1" class="otp-input" inputmode="numeric" />
+          <input type="text" maxlength="1" class="otp-input" inputmode="numeric" />
         </div>
 
         <div class="resend-wrapper">
@@ -223,8 +257,47 @@
       </form>
     </div>
 
+    <section id="googleModal" class="auth-card hidden">
+      <div class="auth-header"><h2 id="googleTitle">Continue with Google</h2><p id="googleEmail"></p></div>
+      <form id="googleForm">
+        <fieldset id="googleNames" disabled hidden style="border:0">
+        <div class="form-group">
+          <label for="googleFirst">First name</label>
+          <input type="text" id="googleFirst" name="firstName" required maxlength="80" autocomplete="given-name">
+        </div>
+        <div class="form-group">
+          <label for="googleSurname">Surname</label>
+          <input type="text" id="googleSurname" name="surname" required maxlength="80" autocomplete="family-name">
+        </div>
+        <div class="form-group">
+          <label for="googleUsername">Username</label>
+          <input type="text" id="googleUsername" name="username" autocomplete="username" required
+            minlength="3" maxlength="30" pattern="[A-Za-z0-9_]{3,30}" autocapitalize="none" spellcheck="false">
+          <small>Use 3–30 letters, numbers or underscores.</small>
+        </div>
+        </fieldset>
+        <fieldset id="googlePasswordFields" disabled hidden style="border:0">
+          <p id="passwordHintGoogle" style="line-height:1.45;margin:12px 0"></p>
+          <div class="form-group">
+            <label for="googleNew">New TWI password</label>
+            <input type="password" name="newPassword" id="googleNew" minlength="8" autocomplete="new-password">
+          </div>
+          <div class="form-group">
+            <label for="googleConfirm">Confirm TWI password</label>
+            <input type="password" name="confirmPassword" id="googleConfirm" minlength="8" autocomplete="new-password">
+          </div>
+        </fieldset>
+        <div id="googleLink" class="form-group" hidden>
+          <label for="twiPassword">Confirm your existing TWI password to link Google</label>
+          <input type="password" id="twiPassword" name="password" autocomplete="current-password" disabled required>
+        </div>
+        <button class="btn-continue" type="submit">Continue</button>
+      </form>
+      <a href="login.html" class="reset-link">Back to sign in</a>
+    </section>
     <!-- JavaScript Files -->
    <script src="script.js" defer></script>
-<script src="js/auth.js" defer></script>
+<script src="js/auth.js?v=google2" defer></script>
+  <script src="js/recovery.js" defer></script>
   </body>
 </html>

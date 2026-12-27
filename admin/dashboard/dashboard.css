@@ -319,3 +319,32 @@ select#overview{padding:10px 14px;border:1px solid #999;border-radius:8px;backgr
 .hidden{
   display:none
 }
+main{min-width:0}main button,#filter input{border:1px solid #ccd9d1;padding:10px 14px;background:white;border-radius:10px}
+#metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:24px 0}
+#metrics button{text-align:left;padding:18px}#metrics strong{display:block;font-size:28px;margin-top:12px}
+#metrics [aria-pressed=true],#filter button{background:#103b2b;color:white}
+#filter,footer{display:flex;align-items:center;gap:10px;margin:16px 0}#filter input{width:min(380px,75%);min-width:0}
+.table-wrap{overflow:auto;margin-top:12px}table{border-collapse:collapse;width:100%;text-align:left}
+td,th{border-bottom:1px solid #dae4dc;padding:14px 10px;line-height:1.35;min-width:120px;max-width:310px;overflow-wrap:anywhere}
+th{background:#edf5ee}td.message{min-width:260px;white-space:pre-wrap}
+footer{justify-content:flex-end}button:disabled{opacity:.5;cursor:default}
+@media(max-width:650px){h1{font-size:18px}#metrics{grid-template-columns:1fr 1fr}#metrics button{padding:12px}}
+#promoteDialog{margin:auto;border:none;border-radius:18px;width:min(92vw,440px);padding:24px;color:#103b2b}
+#promoteDialog::backdrop{background:#09251888}
+#promoteForm{display:grid;gap:16px;line-height:1.45;overflow-wrap:anywhere}
+#recipient,#promotionResult{font-weight:600;overflow-wrap:anywhere}
+#actorPassword{width:100%;min-width:0;padding:12px;border:1px solid #859a91;border-radius:8px}
+#promotionError{color:#a12b22}
+#promoteForm div{display:flex;justify-content:flex-end;gap:10px}
+#confirmPromotion,tbody button{background:#103b2b;color:white;white-space:nowrap}
+#studentAction{margin:auto;width:min(94vw,480px);padding:24px;border:0;border-radius:16px;color:#103b2b}
+#studentAction::backdrop{background:#08261599}
+#studentForm{display:grid;gap:16px;line-height:1.45;overflow-wrap:anywhere}
+#studentForm input,#studentForm select{display:block;width:100%;padding:10px;border:1px solid #859a91;border-radius:8px;margin-top:6px}
+#studentForm [hidden]{display:none}
+#studentForm div{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+#studentForm label{min-width:0}
+#actionError{color:#98221b}
+#saveAction{background:#103b2b;color:white}
+tbody td:first-child button{margin:3px 0;width:100%}
+#saveAction.danger,tbody button.danger{background:#fff2ef;color:#991e14;border-color:#e6b4ab}
